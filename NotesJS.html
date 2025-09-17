@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <textarea rows="20" cols="30" id="textArea"></textarea>
+    <br>
+    <button id="saveButton">Save</button>
+
+
+    <script>
+        let textArea = document.getElementById("textArea");
+        let button = document.getElementById("saveButton");
+
+        button.onclick = function(){
+            let userEnteredText = textArea.value
+            localStorage.setItem("userInput",userEnteredText) // set item in local storage 
+        }
+        let storedUserInputValue = localStorage.getItem("userInput")  //get item from local storage
+        if (storedUserInputValue === null){
+            textArea.value = "";
+
+        }else{
+            textArea.value = storedUserInputValue;
+        }
+
+        localStorage.removeItem("userInput")// removing item from local storage
+
+        let arr=[1,2,3,4,5,6,"one","Naveen"]
+        let arr2 = [7,8,9,"three","Four"]
+        arr.splice(2, 3)//removing items 2 is starting index and  3 is the number of items to remove
+        arr.splice(2, 2,"one","Two") //adding items
+        let res = arr.includes("one"); // checking if "one" is present in the array
+
+        let itemIndex = arr.findIndex(function(eachItem) {
+            console.log(eachItem);                         //finding index
+        });
+
+        let item = arr.find(function(eachItem) {
+            return eachItem === "one";  // finding item
+        });
+        arr.indexOf("one");  //finding index of an item if first occurrence
+        arr.lastIndexOf("one");  //finding index of an item if last occurrence
+
+        arr.unshift("first")//adding item at the beginning
+        console.log(arr.indexOf("one"));
+        let removedItems = arr.shift() //removing item from the beginning
+
+
+        let newArray = arr.concat(arr2);  // merging two arrays
+        let por = newArray.slice(2, 5);//returning a portion of an array 2 is starting index and 5 is ending index but not included
+        
+
+        let newSrting = newArray.join(",") //joining array items with a separator
+
+        newArray.sort()
+        console.log(newArray)
+
+        newArray.concat(arr2)
+        <!-- console.log(newArray) -->
+        </script>
+</body>
+</html>
